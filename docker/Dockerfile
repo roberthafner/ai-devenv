@@ -26,28 +26,17 @@ RUN apt-get update && apt-get install -y \
 # Set the working directory inside the container
 WORKDIR /mnt/hostdir
 
-
-
 # Install Claude Code globally
 RUN npm install -g @anthropic-ai/claude-code
-
-# Install Ollama
-#RUN curl -fsSL https://ollama.com/install.sh | sh
-# EXPOSE 11434
-# ENV OLLAMA_HOST=host.docker.internal:11434
-
-# Anthropic configuration
-ENV ANTHROPIC_BASE_URL=http://host.docker.internal:11434
-ENV CLAUDE_CODE_MAX_TOKENS=65536
-
+# Install GitHub Copilot globally
+RUN npm install -g @github/copilot
 
 # Install SDKMAN!
 RUN curl -s "https://get.sdkman.io" | bash \
     && echo 'export SDKMAN_DIR="/root/.sdkman"' >> /etc/profile \
     && echo '[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ] && source "$SDKMAN_DIR/bin/sdkman-init.sh"' >> /etc/profile \
     && echo '[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ] && source "$SDKMAN_DIR/bin/sdkman-init.sh"' >> /etc/bash.bashrc \
-    && echo 'alias python="python3"' >> /etc/bash.bashrc \
-    && echo 'alias claude="claude --model ${OLLAMA_MODEL} -- --verbose"' >> /etc/bash.bashrc
+    && echo 'alias python="python3"' >> /etc/bash.bashrc
 
 # Ensure SDKMAN! and all tools are available in the shell session
 ENV SDKMAN_DIR="/root/.sdkman"
